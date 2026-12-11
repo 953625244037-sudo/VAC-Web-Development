@@ -1,0 +1,54 @@
+IF NOT EXISTS (SELECT 1 FROM dbo.Students_Table WHERE Student_Name = 'Bala')
+BEGIN
+    INSERT INTO dbo.Students_Table (Student_ID, Student_Name, Dept_ID, Marks, City)
+    VALUES (107, 'Bala', 10, 80, 'Madurai');
+END
+GO
+
+-- Q1: Students who scored more than average marks
+SELECT *
+FROM dbo.Students_Table
+WHERE Marks > (
+    SELECT AVG(CAST(Marks AS FLOAT))
+    FROM dbo.Students_Table
+);
+GO
+
+-- Q2: Student who scored the highest marks
+SELECT *
+FROM dbo.Students_Table
+WHERE Marks = (
+    SELECT MAX(Marks)
+    FROM dbo.Students_Table
+);
+GO
+
+-- Q3: Names of students who belong to CSE department
+SELECT Student_Name
+FROM dbo.Students_Table
+WHERE Dept_ID IN (
+    SELECT Dept_ID
+    FROM dbo.Departments_Table
+    WHERE Dept_Name = 'CSE'
+);
+GO
+
+-- Q4: Names of students who scored more than Bala
+SELECT Student_Name
+FROM dbo.Students_Table
+WHERE Marks > (
+    SELECT Marks
+    FROM dbo.Students_Table
+    WHERE Student_Name = 'Bala'
+);
+GO
+
+-- Q5: Departments that have at least one student
+SELECT *
+FROM dbo.Departments_Table
+WHERE Dept_ID IN (
+    SELECT DISTINCT Dept_ID
+    FROM dbo.Students_Table
+    WHERE Dept_ID IS NOT NULL
+);
+GO
