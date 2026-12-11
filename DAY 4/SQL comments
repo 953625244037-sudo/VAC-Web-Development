@@ -1,0 +1,91 @@
+-- ==========================================
+-- 1. DROP EXISTING TABLES (IF ANY)
+-- ==========================================
+IF OBJECT_ID('dbo.Students_Table', 'U') IS NOT NULL
+    DROP TABLE dbo.Students_Table;
+GO
+
+IF OBJECT_ID('dbo.Departments_Table', 'U') IS NOT NULL
+    DROP TABLE dbo.Departments_Table;
+GO
+
+-- ==========================================
+-- 2. CREATE TABLES
+-- ==========================================
+CREATE TABLE dbo.Departments_Table (
+    Dept_ID INT PRIMARY KEY,
+    Dept_Name VARCHAR(50),
+    HOD_Name VARCHAR(50)
+);
+GO
+
+CREATE TABLE dbo.Students_Table (
+    Student_ID INT PRIMARY KEY,
+    Student_Name VARCHAR(50),
+    Dept_ID INT,
+    Marks INT,
+    City VARCHAR(50),
+    CONSTRAINT FK_Students_Departments
+        FOREIGN KEY (Dept_ID) REFERENCES dbo.Departments_Table(Dept_ID)
+);
+GO
+
+-- ==========================================
+-- 3. INSERT SAMPLE DATA
+-- ==========================================
+INSERT INTO dbo.Departments_Table (Dept_ID, Dept_Name, HOD_Name)
+VALUES
+    (10, 'CSE', 'Kumar'),
+    (20, 'ECE', 'Suresh'),
+    (30, 'EEE', 'Ravi'),
+    (40, 'Mechanical', 'Ajay');
+GO
+
+INSERT INTO dbo.Students_Table (Student_ID, Student_Name, Dept_ID, Marks, City)
+VALUES
+    (101, 'Anu', 10, 85, 'Chennai'),
+    (102, 'Priya', 20, 78, 'Madurai'),
+    (103, 'Karan', 20, 90, 'Coimbatore'),
+    (104, 'Divya', 30, 75, 'Trichy'),
+    (105, 'Karthik', 10, 88, 'Salem'),
+    (106, 'Meena', 30, 92, 'Tirunelveli');
+GO
+
+-- View base tables
+SELECT * FROM dbo.Departments_Table;
+SELECT * FROM dbo.Students_Table;
+GO
+
+-- ==========================================
+-- 4. JOINS PRACTICE QUESTIONS
+-- ==========================================
+
+-- Q1 (INNER JOIN): Display the student name and department name of all students who belong to a department.
+SELECT 
+    s.Student_Name,
+    d.Dept_Name
+FROM dbo.Students_Table s
+INNER JOIN dbo.Departments_Table d
+    ON s.Dept_ID = d.Dept_ID;
+GO
+
+-- Q2 (RIGHT JOIN): Display all departments along with the student names belonging to each department. Display NULL if no student belongs to a department.
+SELECT 
+    d.Dept_Name,
+    s.Student_Name
+FROM dbo.Students_Table s
+RIGHT JOIN dbo.Departments_Table d
+    ON s.Dept_ID = d.Dept_ID;
+GO
+
+-- Q3 (FULL OUTER JOIN): Display all students and all departments, including students without departments and departments without students.
+SELECT 
+    s.Student_ID,
+    s.Student_Name,
+    s.Dept_ID AS Student_Dept_ID,
+    d.Dept_ID AS Dept_Table_ID,
+    d.Dept_Name
+FROM dbo.Students_Table s
+FULL OUTER JOIN dbo.Departments_Table d
+    ON s.Dept_ID = d.Dept_ID;
+GO
